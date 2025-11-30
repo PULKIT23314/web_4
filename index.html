@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>javascript based  Quiz Game</title>
+</head>
+<body>
+<script>
+var quizQuestions = [
+    { question: "Which function is used to print something in the browser console?", answer: "console.log" },
+    { question: "What does HTML stand for??", answer: "hypertext markup language" },
+    { question: "Which number system uses only 0 and 1?", answer: "binary" },
+    { question: "CSS is used for what purpose?", answer: "styling webpages" }
+];
+function runQuiz() {
+
+    var score = 0;
+    for (var i = 0; i < quizQuestions.length; i++) {
+        var userAnswer = prompt(quizQuestions[i].question);
+        if (userAnswer === null) {
+            alert("Quiz stopped.");
+            return;
+        }
+        var cleanAnswer = userAnswer.toLowerCase().trim();
+        if (cleanAnswer === quizQuestions[i].answer) {
+            alert("Correct!");
+            score = score + 1; 
+        } else {
+            alert("Wrong! Correct answer: " + quizQuestions[i].answer);
+        }
+    }
+    alert("Quiz finished! Your score: " + score + "/" + quizQuestions.length);
+}
+runQuiz();
+</script>
+
+</body>
+</html>
+
